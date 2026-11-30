@@ -32,6 +32,14 @@ const AuthenticationsController = {
                 error: "Some or all Parameters missing"
             })
         }
+        const passwordMatches = await Utilities.letMeIn(Password, user.PasswordHash)
+        //Karju kui password ei matchi
+        if (!passwordMatches){
+            return res.status(401).send({
+                error: "Some or all Parameters missing"
+            })
+        }
+
         //otsi secret 
         const secret = process.env.JWT_SECRET
         if (!secret){

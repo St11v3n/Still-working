@@ -4,9 +4,9 @@ import authRoutes from "./authRoutes.ts"
 export default (app: express.Application): void => {
     //globaalne error 500
     app.use(
-        (req, res, next) => {next()}
+        (req, res, next) => {next();}
     )
     //autoriseerimise routid asuvad siin
-    app.use("/authentication", (req, res, next) => {next()}, authRoutes);
+    app.use("/authentication", (req, res, next) => {next();}, authRoutes);
 
 }

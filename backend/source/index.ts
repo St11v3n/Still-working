@@ -13,6 +13,10 @@ const host = "localhost";
 const app = express();
 const frontendURL = "localhost:5173" //-process.env.FRONTEND_URL
 
+if (!process.env.JWT_SECRET || !frontendURL){
+    throw new Error ("Codemonkey, yes, you, configure meee, I am missing my secret!!!! and front end address!!!!")
+}
+
 app.use(cors({
     origin: frontendURL,
     credentials: true
@@ -21,9 +25,7 @@ app.use(express.json())
 app.use(cookieParser())
 
 //check jwt
-if (!process.env.JWT_SECRET || !frontendURL){
-    throw new Error ("Codemonkey, yes, you, configure meee, I am missing my secret!!!! and front end address!!!!")
-}
+
 
 app.use((req, res, next) =>{
     if (["GET", "HEAD", "OPTIONS"].includes(req.method)){
