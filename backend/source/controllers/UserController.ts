@@ -38,6 +38,16 @@ const UsersController = {
         })
 
         return res.location(`${Utilities.getBaseUrl(req)}/users/${result.id}`).sendStatus(201)
+    },
+    // kõikide kasutajate mõningase info meetod
+    async getall(req: express.Request, res: express.Response) {
+        const users = await db.users.findAll();
+        return res.status(200).send(
+            users.map(
+                ({id, UserName, EmailAddress, UserStatus}) => 
+                    {return {id, UserName, EmailAddress, UserStatus}}
+            )
+        )
     }
 }
 
