@@ -23,7 +23,7 @@ app.use(cors({
 }))
 app.use(express.json())
 app.use(cookieParser())
-
+appRoutes(app)
 //check jwt
 
 

@@ -1,0 +1,44 @@
+import * as express from 'express';
+import {db} from '../db.ts';
+import Utilities from './Utilities.ts';
+import {v7 as uuidv7} from 'uuid';
+import {User} from '../models/User.ts';
+
+
+const UsersController = {
+    async create(req: express.Request, res: express.Response) {
+        const requiredFields = ["UserName", "EmailAddress", "Password", "PasswordConfirmation"]
+        const missingFields = requiredFields.filter(field => !req.body[field])
+        if (missingFields.length > 0) {
+            return res.status(400)
+            .send(
+                {error: "Some or all parameters missing", 
+                    missing: missingFields
+                }
+            )
+        }
+
+        if (req.body.Password !== req.body.PasswordConfirmation) {
+            return res.status(400)
+            .send(
+                {
+                    error: "Password and PasswordConfirmation do not match"
+                }
+            )
+        }
+
+        const passwordHASH = await Utilities.givePassword(req.body.Password)
+
+        const result = await db.users.create({
+            id: uuidv7(),
+            UserName: req.body.UserName,
+            EmailAddress: req.body.EmailAddress,
+            UserStatus: "unverified",
+            PasswordHash: passwordHASH
+        })
+
+        return res.location(`${Utilities.getBaseUrl(req)}/users/${result.id}`).sendStatus(201)
+    }
+}
+
+export default UsersController
