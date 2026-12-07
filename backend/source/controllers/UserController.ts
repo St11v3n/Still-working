@@ -156,6 +156,28 @@ const UsersController = {
         .status(201).send(modifiedUser)
     },
 
+    async deletedById(req: express.Request, res: express.Response){
+        if (!res.locals.userId) {
+            return res.status(403).send({error: "Access denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error: "Access denied, Credentials insufficient"})
+        }
+        const userToBeDeleted = await UsersController.getUser(req, res)
+        if(!userToBeDeleted) {
+            return
+        }
+        if(userToBeDeleted.id === res.locals.userId){
+            return res.status(403).send({error:"Cannot delete yourself"})
+        }
+        else {
+            await userToBeDeleted.destroy();
+            return res.status(204).send({error:"No content"})
+        }
+    },
+
     async getUser(req: express.Request, res: express.Response){
         let userId: string = req.params.id as string
         const user = await db.users.findByPk(userId)
