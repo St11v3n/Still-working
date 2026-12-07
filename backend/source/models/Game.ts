@@ -1,3 +1,4 @@
+import type {UUID} from "node:crypto";
 import {DataTypes, Model, UUIDV4} from "sequelize";
 import type {InferAttributes, InferCreationAttributes, CreationOptional, Sequelize} from "sequelize";
 import type {Json} from "sequelize/lib/utils"
@@ -5,12 +6,12 @@ import type {Json} from "sequelize/lib/utils"
 export class Game extends Model<InferAttributes<Game>, InferCreationAttributes<Game>>
 {
     //musthave
-    declare GameID : UUID
+    declare GameID : string
     declare GameType: string;
-    declare PlayerCount: int;
+    declare PlayerCount: number;
     declare SessionType: string;
-    declare GameLength: int;
-    declare AdminID: UUIDV4;
+    declare GameLength: number;
+    declare AdminID: string;
 
     //canhave
 
@@ -22,6 +23,44 @@ export class Game extends Model<InferAttributes<Game>, InferCreationAttributes<G
 
 export default function initGameModel(sequelize: Sequelize) {
     Game.init (
+        {
+            GameID: {
+                type: DataTypes.UUID,
+                defaultValue: UUIDV4,
+                primaryKey: true
+            },
 
+            GameType: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+
+            PlayerCount: {
+                type: DataTypes.NUMBER,
+                allowNull: false
+            },
+
+            SessionType: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+
+            GameLength: {
+                type: DataTypes.NUMBER,
+                allowNull: false
+            },
+
+            AdminID: {
+                type: DataTypes.UUID,
+                defaultValue: UUIDV4,
+                primaryKey: true
+            }
+        },
+
+        {
+            sequelize,
+            modelName: "Game"
+        }
     )
+    return Game;
 }

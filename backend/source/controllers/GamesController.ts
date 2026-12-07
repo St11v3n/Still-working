@@ -1,7 +1,8 @@
 import * as express from "express"
 import {db} from "../db.ts"
-import Utillities from "./Utillities.ts"
+import Utillities from "./Utilities.ts"
 import {v7 as uuidv7} from "uuid"
+import { UUIDV1 } from "sequelize"
 
 const GamesController = {
     async create(req: express.Request, res: express.Response) {
@@ -37,7 +38,7 @@ const GamesController = {
         const createdGame = await db.games.create(newGame)
 
         return res
-        .location(`${Utillities.getBaseURL(req)}/movies/${createdGame.id}`)
+        .location(`${Utillities.getBaseUrl(req)}/games/${createdGame.GameID}`)
         .send({"OK":"OK"})
         .status(201);
     }
