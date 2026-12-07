@@ -2,6 +2,7 @@ import {Sequelize, DataTypes} from "sequelize"
 
 //modelpaths
 import UserModel from "./models/User.ts"
+import GameModel from "./models/Game.ts"
 
 const sequelize = new Sequelize(
     process.env.DB_NAME!,
@@ -26,13 +27,15 @@ const connect = async (): Promise<void> => {
 
 //mudeli registratsioon
 const _User = UserModel(sequelize)
+const _Game = GameModel(sequelize)
 
 //andmebaasi instants ja seostused
 
 const db = {
     Sequelize, sequelize,
      //(modelobj)
-     users: _User
+     users: _User,
+     games: _Game
 }
 
 const sync = async(): Promise<void> => {
