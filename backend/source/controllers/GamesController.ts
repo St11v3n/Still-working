@@ -1,0 +1,46 @@
+import * as express from "express"
+import {db} from "../db.ts"
+import Utillities from "./Utillities.ts"
+import {v7 as uuidv7} from "uuid"
+
+const GamesController = {
+    async create(req: express.Request, res: express.Response) {
+        //must be admin
+        if(!res.locals.userId) {
+            return res.status(403).send({error:"Access Denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error:"Access Denied, missing credentials"})
+        }
+
+        //check content
+        const requiredFields = ["GameID", "GameType", "PlayerCount", "SessionType", "GameLength", "AdminID"]
+
+        const missingFields = requiredFields.filter(field => !req.body[field])
+
+        if (missingFields.length > 0) {
+            return res.status(400).send ({
+                error: "Missing parameters, please review data",
+                missing: missingFields
+            })
+        }
+        const newGame = {
+            GameID: uuidv7(),
+            GameType: req.body.GameType,
+            PlayerCount: req.body.PlayerCount,
+            SessionType: req.body.SessionType,
+            GameLength: req.body.GameLength,
+            AdminID: uuidv7()
+        }
+
+        const createdGame = await db.games.create(newGame)
+
+        return res
+        .location(`${Utillities.getBaseURL(req)}/movies/${createdGame.id}`)
+        .send({"OK":"OK"})
+        .status(201);
+    }
+}
+
+export default GamesController
