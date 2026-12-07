@@ -53,7 +53,7 @@ export default function initGameModel(sequelize: Sequelize) {
             AdminID: {
                 type: DataTypes.UUID,
                 defaultValue: UUIDV4,
-                primaryKey: true
+                primaryKey: false
             }
         },
 
