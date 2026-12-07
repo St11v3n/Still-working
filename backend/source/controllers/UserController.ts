@@ -71,7 +71,39 @@ const UsersController = {
                 })
             }
         }  
+    },
+    async getById(req: express.Request, res: express.Response){
+        if (!res.locals.userId) {
+            return res.status(403).send({error: "Access denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (!handler){
+            return res.status(403).send({error: "Access denied"})
+        }
+        if(handler?.UserStatus !== "admin"){
+            const user = await db.users.findByPk(res.locals.userId)
+            return res.status(200).send(user)
+        }
+        else {
+            const user = await UsersController.getUser(req, res)
+            if (!user){
+                return
+            }
+            return res.status(200).send(user)
+        }
+    },
+    async getUser(req: express.Request, res: express.Response){
+        let userId: string = req.params.id as string
+        const user = await db.users.findByPk(userId)
+        if (!user){
+            res.status(404).send({
+                error: `User with id does not exist: ${userId}`
+            })
+            return null
+        }
+        return user
     }
+    
 }
 
 export default UsersController

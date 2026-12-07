@@ -7,7 +7,7 @@ const router = express.Router();
 
 router.post("/", checkRequestBody, UsersController.create);
 router.get("/", jwtAuth, UsersController.getall);
-//get one
+router.get("/:id", jwtAuth, UsersController.getById);
 //update
 //delete
 

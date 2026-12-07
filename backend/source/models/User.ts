@@ -1,5 +1,3 @@
-import type { CreateAxiosDefaults } from "axios";
-import { tr } from "framer-motion/client";
 import { DataTypes, Model} from "sequelize";
 import type { InferAttributes, InferCreationAttributes, CreationOptional, Sequelize } from "sequelize";
 
