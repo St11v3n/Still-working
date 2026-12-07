@@ -3,6 +3,7 @@ import {db} from '../db.ts';
 import Utilities from './Utilities.ts';
 import {v7 as uuidv7} from 'uuid';
 import {User} from '../models/User.ts';
+import { error } from 'node:console';
 
 
 const UsersController = {
@@ -96,6 +97,7 @@ const UsersController = {
         if(req.params.id !== res.locals.userId){
             return res.status(403).send({error: "Access denied"})
         }
+        const handler = await db.users.findByPk(res.locals.userId)
         const requiredFields = ['UserName', 'EmailAddress', 'Password', 'PasswordConfirmation']
         const missingFields = requiredFields.filter(field => !req.body[field])
 
@@ -110,24 +112,30 @@ const UsersController = {
             return res.status(400).send({error: "No id provided."})
         }
 
-        const userToBeModified = await UsersController.getUser(req, res) as User
+        let userToBeModified
+        if (handler?.UserStatus === "admin") {
+            userToBeModified = await UsersController.getUser(req, res) as User
+        }
+        else {
+            userToBeModified = await db.users.findByPk(res.locals.userId)
+        }
 
         if (!req.body){
             return res.status(400).send({error: "No data supplied, user data left unchanged."})
         }
         const modifiedUser = {
-            UserName: req.body.UserName || userToBeModified.UserName,
-            PasswordHash: userToBeModified.PasswordHash,
-            EmailAddress: req.body.EmailAdress || userToBeModified.EmailAddress,
-            SignupDate: userToBeModified.SignupDate,
-            UserStatus: userToBeModified.UserStatus,
-            UserCollectionID: req.body.UserCollectionID || userToBeModified.UserCollectionID,
-            UserCommentsIDs: req.body.UserCommentsIDs || userToBeModified.UserCommentsIDs,
-            ReviewListID: req.body.ReviewListID || userToBeModified.ReviewListID,
+            UserName: req.body.UserName || userToBeModified!.UserName, 
+            PasswordHash: userToBeModified!.PasswordHash,
+            EmailAddress: req.body.EmailAddress || userToBeModified!.EmailAddress,
+            SignupDate: userToBeModified!.SignupDate,
+            UserStatus: userToBeModified!.UserStatus,
+            UserCollectionID: req.body.UserCollectionID || userToBeModified!.UserCollectionID,
+            UserCommentsIDs: req.body.UserCommentsIDs || userToBeModified!.UserCommentsIDs,
+            ReviewListID: req.body.UserCommentsIDs || userToBeModified!.UserCommentsIDs,
             updatedAt: new Date()
         }
 
-        if (req.body.Password) {
+        if ((req.body.Password && handler?.UserStatus !== "admin") || req.params.id === res.locals.userId) {
             if (req.body.Password !== req.body.PasswordConfirmation) {
                 return res.status(400).send({error: "Passwords do not match, please retype."})
             }
@@ -135,6 +143,8 @@ const UsersController = {
                 const newHASH = await Utilities.givePassword(req.body.Password)
                 modifiedUser.PasswordHash = newHASH
             }
+        } else {
+            return res.status(403).send({error: "Admin cannot modify users password"})
         }
 
         await db.users.update(modifiedUser, {
