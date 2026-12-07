@@ -11,7 +11,7 @@ const port = process.env.PORT;
 const host = "localhost";
 
 const app = express();
-const frontendURL = "localhost:8080" //-process.env.FRONTEND_URL
+const frontendURL = "https://localhost:8080" //-process.env.FRONTEND_URL
 
 if (!process.env.JWT_SECRET || !frontendURL){
     throw new Error ("Codemonkey, yes, you, configure meee, I am missing my secret!!!! and front end address!!!!")
@@ -36,7 +36,7 @@ app.use((req, res, next) =>{
 })
 
 app.listen(port, async() => {
-    if (process.env.SYNIC === "TRUE") {
+    if (process.env.SYNC === "TRUE") {
         await sync()
         console.log("sync is true")
     }

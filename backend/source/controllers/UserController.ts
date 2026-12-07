@@ -92,6 +92,60 @@ const UsersController = {
             return res.status(200).send(user)
         }
     },
+    async modifyById(req: express.Request, res: express.Response){
+        if(req.params.id !== res.locals.userId){
+            return res.status(403).send({error: "Access denied"})
+        }
+        const requiredFields = ['UserName', 'EmailAddress', 'Password', 'PasswordConfirmation']
+        const missingFields = requiredFields.filter(field => !req.body[field])
+
+        if (missingFields.length > 0) {
+            return res.status(400).send({
+                error: "Some or all parameters missing",
+                missing: missingFields
+            })
+        }
+
+        if (!req.params.id) {
+            return res.status(400).send({error: "No id provided."})
+        }
+
+        const userToBeModified = await UsersController.getUser(req, res) as User
+
+        if (!req.body){
+            return res.status(400).send({error: "No data supplied, user data left unchanged."})
+        }
+        const modifiedUser = {
+            UserName: req.body.UserName || userToBeModified.UserName,
+            PasswordHash: userToBeModified.PasswordHash,
+            EmailAddress: req.body.EmailAdress || userToBeModified.EmailAddress,
+            SignupDate: userToBeModified.SignupDate,
+            UserStatus: userToBeModified.UserStatus,
+            UserCollectionID: req.body.UserCollectionID || userToBeModified.UserCollectionID,
+            UserCommentsIDs: req.body.UserCommentsIDs || userToBeModified.UserCommentsIDs,
+            ReviewListID: req.body.ReviewListID || userToBeModified.ReviewListID,
+            updatedAt: new Date()
+        }
+
+        if (req.body.Password) {
+            if (req.body.Password !== req.body.PasswordConfirmation) {
+                return res.status(400).send({error: "Passwords do not match, please retype."})
+            }
+            else {
+                const newHASH = await Utilities.givePassword(req.body.Password)
+                modifiedUser.PasswordHash = newHASH
+            }
+        }
+
+        await db.users.update(modifiedUser, {
+            where: {
+                id: req.params.id
+            }
+        })
+        return res.location(`${Utilities.getBaseUrl(req)}/users/${userToBeModified}`)
+        .status(201).send(modifiedUser)
+    },
+
     async getUser(req: express.Request, res: express.Response){
         let userId: string = req.params.id as string
         const user = await db.users.findByPk(userId)
