@@ -6,7 +6,7 @@ import type {Json} from "sequelize/lib/utils"
 export class Game extends Model<InferAttributes<Game>, InferCreationAttributes<Game>>
 {
     //musthave
-    declare GameID : string
+    
     declare GameType: string;
     declare PlayerCount: number;
     declare SessionType: string;
@@ -14,10 +14,11 @@ export class Game extends Model<InferAttributes<Game>, InferCreationAttributes<G
     declare AdminID: string;
 
     //canhave
-
+    declare GameID : CreationOptional<string>; 
 
     //dbhas
-
+    declare createdAt: CreationOptional<Date>
+    declare updatedAt: CreationOptional<Date>
 
 }
 
@@ -32,29 +33,35 @@ export default function initGameModel(sequelize: Sequelize) {
 
             GameType: {
                 type: DataTypes.STRING,
-                allowNull: false
+                allowNull: false,
+                defaultValue: "Game"
             },
 
             PlayerCount: {
                 type: DataTypes.NUMBER,
-                allowNull: false
+                allowNull: false,
+                defaultValue: 1
             },
 
             SessionType: {
                 type: DataTypes.STRING,
-                allowNull: false
+                allowNull: false,
+                defaultValue: "Public"
             },
 
             GameLength: {
                 type: DataTypes.NUMBER,
-                allowNull: false
+                allowNull: false,
+                defaultValue: 0
             },
 
             AdminID: {
                 type: DataTypes.UUID,
                 defaultValue: UUIDV4,
-                primaryKey: false
-            }
+                allowNull: true
+            },
+            createdAt: DataTypes.DATE,
+            updatedAt: DataTypes.DATE
         },
 
         {
