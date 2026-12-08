@@ -2,7 +2,7 @@ import * as express from "express"
 import {db} from "../db.ts"
 import Utillities from "./Utilities.ts"
 import {v7 as uuidv7} from "uuid"
-import { UUIDV1 } from "sequelize"
+import { Game } from "../models/Game.ts"
 
 const GamesController = {
     async create(req: express.Request, res: express.Response) {
@@ -52,6 +52,22 @@ const GamesController = {
             ) 
             
         )
+    },
+    async getById(req: express.Request, res: express.Response){
+        const game = await GamesController.getGame(req, res)
+        if (!game) {
+            return
+        }
+        return res.status(200).send(game)
+    },
+    async getGame(req: express.Request, res: express.Response) {
+        let gameId: string = req.params.id as string
+        const game = await db.games.findByPk(gameId)
+        if (!game) {
+            res.status(404).send({error: `Game with this ID is not found. ${gameId}`})
+            return null
+        }
+        return game
     }
 }
 
