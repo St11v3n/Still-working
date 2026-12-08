@@ -71,7 +71,9 @@ const UsersController = {
                     error: "Access denied"
                 })
             }
-        }  
+        }
+        
+
     },
     async getById(req: express.Request, res: express.Response){
         if (!res.locals.userId) {

@@ -7,6 +7,7 @@ const router = express.Router();
 
 router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, GamesController.create)
 //getall
+router.get("/", (req, res, next) => {next()}, checkRequestBody, GamesController.getall)
 //getbyid
 //modifybyid
 //deletebyid
