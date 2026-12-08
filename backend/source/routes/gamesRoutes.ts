@@ -12,6 +12,7 @@ router.get("/", (req, res, next) => {next()}, GamesController.getall)
 //getbyid
 router.get("/:id", (req, res, next) => {next()}, GamesController.getById)
 //modifybyid
+router.put("/:id", (req, res, next) => {next()}, jwtAuth, checkRequestBody, GamesController.modifyById)
 //deletebyid
 
 export default router
