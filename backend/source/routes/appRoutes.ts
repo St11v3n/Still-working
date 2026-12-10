@@ -2,6 +2,7 @@ import type express from "express"
 import authRoutes from "./authRoutes.ts"
 import usersRoutes from "./usersRoutes.ts"
 import gamesRoutes from "./gamesRoutes.ts"
+import friendslistRoutes from "./friendslistRoutes.ts"
 
 export default (app: express.Application): void => {
     //globaalne error 500
@@ -15,4 +16,8 @@ export default (app: express.Application): void => {
 
     //game routes
     app.use("/games", (req, res, next) => {next()}, gamesRoutes)
+
+    //friendslist routes
+    app.use("/friendslist", (req, res, next) => {next()}, friendslistRoutes)
+
 }
