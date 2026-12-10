@@ -6,7 +6,7 @@ import {v7 as uuidv7} from "uuid"
 const FriendsListController = {
     async create(req: express.Request, res: express.Response) {
 
-        const requiredFields = ["FriendsListID", "id", "FriendID", "Status"]
+        const requiredFields = ["id", "FriendID", "Status"]
 
         const missingFields = requiredFields.filter(field => !req.body[field])
 
@@ -19,8 +19,8 @@ const FriendsListController = {
 
         const newFriendsList = {
             FriendsListID: uuidv7(),
-            id: uuidv7(),
-            FriendID: uuidv7(),
+            id: req.body.id,
+            FriendID: req.body.FriendID,
             Status: req.body.Status
             
         }
