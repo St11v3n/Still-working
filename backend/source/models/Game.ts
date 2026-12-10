@@ -38,7 +38,7 @@ export default function initGameModel(sequelize: Sequelize) {
             },
 
             PlayerCount: {
-                type: DataTypes.NUMBER,
+                type: DataTypes.INTEGER,
                 allowNull: false,
                 defaultValue: 1
             },
@@ -50,7 +50,7 @@ export default function initGameModel(sequelize: Sequelize) {
             },
 
             GameLength: {
-                type: DataTypes.NUMBER,
+                type: DataTypes.INTEGER,
                 allowNull: false,
                 defaultValue: 0
             },
