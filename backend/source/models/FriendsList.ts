@@ -35,7 +35,7 @@ export default function initFriendsListModel(sequelize: Sequelize)
 
             FriendID: {
                 type: DataTypes.UUID,
-                allowNull: true
+                allowNull: false
             },
 
             Status: {
