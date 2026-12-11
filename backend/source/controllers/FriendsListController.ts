@@ -43,6 +43,24 @@ const FriendsListController = {
                     {return{FriendsListID, id, FriendID, Status}}
             )
         )
+    },
+
+    async getById(req: express.Request, res: express.Response) {
+        const friendslist = await FriendsListController.getFriendsList(req, res)
+        if (!friendslist) {
+            return
+        }
+        return res.status(200).send(friendslist)
+    },
+
+    async getFriendsList(req: express.Request, res: express.Response) {
+        let friendslistID: string = req.params.FriendsListID as string
+        const friendslist = await db.friendslists.findByPk(friendslistID)
+        if (!friendslist) {
+            res.status(404).send({error:`Movie with this ID is not found. ${friendslistID}`})
+            return null
+        }
+        return friendslist
     }
     
 }
