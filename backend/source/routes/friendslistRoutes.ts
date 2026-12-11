@@ -7,4 +7,7 @@ const router = express.Router();
 
 router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, FriendsListController.create)
 
+//getall
+router.get("/", (req, res, next) => {next()}, FriendsListController.getall)
+
 export default router
