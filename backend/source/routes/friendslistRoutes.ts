@@ -10,4 +10,7 @@ router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, Friend
 //getall
 router.get("/", (req, res, next) => {next()}, FriendsListController.getall)
 
+//getbyid
+router.get("/:FriendsListID", (req, res, next) => {next()}, FriendsListController.getById)
+
 export default router
