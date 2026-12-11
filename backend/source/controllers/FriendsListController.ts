@@ -35,6 +35,15 @@ const FriendsListController = {
 
     },
 
+    async getall(req: express.Request, res: express.Response) {
+        const friendslists = await db.friendslists.findAll();
+        return res.status(200).send(
+            friendslists.map(
+                ({FriendsListID, id, FriendID, Status}) => 
+                    {return{FriendsListID, id, FriendID, Status}}
+            )
+        )
+    }
     
 }
 
