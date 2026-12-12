@@ -16,4 +16,7 @@ router.get("/:FriendsListID", (req, res, next) => {next()}, FriendsListControlle
 //modifybyid
 router.put("/:FriendsListID", (req, res, next) => {next()}, jwtAuth, checkRequestBody, FriendsListController.modifyById)
 
+//deletebyid
+router.delete("/:FriendsListID", (req, res, next) => {next()}, jwtAuth, FriendsListController.deleteById)
+
 export default router
