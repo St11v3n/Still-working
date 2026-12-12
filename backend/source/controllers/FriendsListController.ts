@@ -57,7 +57,7 @@ const FriendsListController = {
         let friendslistID: string = req.params.FriendsListID as string
         const friendslist = await db.friendslists.findByPk(friendslistID)
         if (!friendslist) {
-            res.status(404).send({error:`Movie with this ID is not found. ${friendslistID}`})
+            res.status(404).send({error:`FriendsList with this ID is not found. ${friendslistID}`})
             return null
         }
         return friendslist
