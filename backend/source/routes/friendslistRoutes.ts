@@ -13,4 +13,7 @@ router.get("/", (req, res, next) => {next()}, FriendsListController.getall)
 //getbyid
 router.get("/:FriendsListID", (req, res, next) => {next()}, FriendsListController.getById)
 
+//modifybyid
+router.put("/:FriendsListID", (req, res, next) => {next()}, jwtAuth, checkRequestBody, FriendsListController.modifyById)
+
 export default router
