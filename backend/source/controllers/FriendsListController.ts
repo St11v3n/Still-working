@@ -53,6 +53,42 @@ const FriendsListController = {
         return res.status(200).send(friendslist)
     },
 
+    async modifyById(req: express.Request, res:express.Response) {
+        
+        const requiredFields = ["id", "FriendID", "Status"]
+        const missingFields = requiredFields.filter(field => !req.body[field])
+
+        if(missingFields.length > 0) {
+            return res.status(400)
+            .send({
+                    error:"Missing parameters, please review data",
+                    missing: missingFields
+                })
+        }
+
+        const friendslistToBeModified = await FriendsListController.getFriendsList(req, res)
+        if (!friendslistToBeModified) {
+            return res.status(404).send({error: `FriendsList with this ID is not found. ${req.params.FriendsListID}`})
+        }
+
+        const modifiedFriendsList = {
+            id: req.body.id || friendslistToBeModified.id,
+            FriendID: req.body.FriendID || friendslistToBeModified.FriendID,
+            Status: req.body.Status || friendslistToBeModified.Status,
+            updatedAt: new Date()
+        }
+
+        await db.friendslists.update(modifiedFriendsList, 
+            {where: 
+                {FriendsListID:req.params.FriendsListID}
+            })
+
+        return res.location(`${Utillities.getBaseUrl(req)}/friendslists/${friendslistToBeModified}`)
+        .status(201)
+        .send(modifiedFriendsList)
+
+    },
+
     async getFriendsList(req: express.Request, res: express.Response) {
         let friendslistID: string = req.params.FriendsListID as string
         const friendslist = await db.friendslists.findByPk(friendslistID)
