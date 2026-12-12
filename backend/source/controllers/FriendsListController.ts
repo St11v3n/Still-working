@@ -89,6 +89,20 @@ const FriendsListController = {
 
     },
 
+    async deleteById(req: express.Request, res: express.Response) {
+                    
+        if (!req.params.FriendsListID) {
+            return res.status(400).send({error:"No FriendsListID provided."})
+        }
+
+        const friendslistToBeDeleted = await FriendsListController.getFriendsList(req, res)
+        if (!friendslistToBeDeleted) {
+            return;
+        }
+        await friendslistToBeDeleted.destroy();
+        return res.status(204).send({error:"Friends List Deleted."})
+    },
+
     async getFriendsList(req: express.Request, res: express.Response) {
         let friendslistID: string = req.params.FriendsListID as string
         const friendslist = await db.friendslists.findByPk(friendslistID)
