@@ -6,7 +6,8 @@ import VotesController from "../controllers/VotesController.ts";
 
 const router = express.Router();
 
-router.post("/", checkRequestBody, VotesController.create);
-router.get("/", checkRequestBody, VotesController.getall);
+router.post("/", (req, res, next) => {next()}, checkRequestBody, VotesController.create);
+router.get("/", (req, res, next) => {next()}, VotesController.getall);
+router.get("/:id", (req, res, next) => {next()}, VotesController.getById);
 
 export default router;

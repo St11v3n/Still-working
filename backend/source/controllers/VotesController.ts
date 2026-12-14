@@ -42,6 +42,23 @@ const VotesController = {
                 {return{VoteType, VoteOutcome, MinVotes, UserID, TargetUserID}}
             )
         )
+    },
+
+    async getById(req: express.Request, res: express.Response) {
+        const vote = await VotesController.getVote(req, res)
+        if (!vote) {
+            return
+        }
+        return res.status(200).send(vote)
+    },
+
+    async getVote(req: express.Request, res: express.Response) {
+        let voteId: string = req.params.VoteID as string
+        const vote = await db.votes.findByPk(voteId)
+        if (!vote) {
+            res.status(404).send({error: `Vote with this ID is not found. ${voteId}`})
+        }
+        return vote
     }
 }
 
