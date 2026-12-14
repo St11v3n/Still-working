@@ -32,6 +32,16 @@ const VotesController = {
         .location(`${Utilities.getBaseUrl(req)}/votes/${createdVote}`)
         .send({"OK":"OK"})
         .status(201);
+    },
+
+    async getall(req: express.Request, res: express.Response) {
+        const votes = await db.votes.findAll();
+        return res.status(200).send(
+            votes.map(
+                ({VoteType, VoteOutcome, MinVotes, UserID, TargetUserID}) =>
+                {return{VoteType, VoteOutcome, MinVotes, UserID, TargetUserID}}
+            )
+        )
     }
 }
 
