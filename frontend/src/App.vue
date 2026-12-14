@@ -1,6 +1,23 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+
+</script>
+
 
 <template>
+  <div>
+    <header>
+      <nav class="?">
+        <a>Still-working</a>
+        <div>
+          <RouterLink class="?" to="/users">Users</RouterLink>
+          <RouterLink class="?" to="/register">Sign up</RouterLink>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <RouterView/>
+    </main>
+  </div>
   <h1>You did it!</h1>
   <p>
     Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
