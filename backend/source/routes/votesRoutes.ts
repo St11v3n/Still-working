@@ -8,7 +8,8 @@ const router = express.Router();
 
 router.post("/", (req, res, next) => {next()}, checkRequestBody, VotesController.create);
 router.get("/", (req, res, next) => {next()}, VotesController.getall);
-router.get("/:id", (req, res, next) => {next()}, VotesController.getById);
-router.put("/:id", (req, res, next) => {next()}, jwtAuth, checkRequestBody, VotesController.modifyById);
+router.get("/:VoteID", (req, res, next) => {next()}, VotesController.getById);
+router.put("/:VoteID", (req, res, next) => {next()}, jwtAuth, checkRequestBody, VotesController.modifyById);
+router.delete("/:VoteID", (req, res, next) => {next()}, jwtAuth, checkRequestBody, VotesController.deleteById);
 
 export default router;

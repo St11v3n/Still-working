@@ -39,8 +39,8 @@ const VotesController = {
         const votes = await db.votes.findAll();
         return res.status(200).send(
             votes.map(
-                ({VoteType, VoteOutcome, MinVotes, UserID, TargetUserID}) =>
-                {return{VoteType, VoteOutcome, MinVotes, UserID, TargetUserID}}
+                ({VoteID ,VoteType, VoteOutcome, MinVotes, UserID, TargetUserID}) =>
+                {return{VoteID, VoteType, VoteOutcome, MinVotes, UserID, TargetUserID}}
             )
         )
     },
@@ -53,23 +53,10 @@ const VotesController = {
         return res.status(200).send(vote)
     },
 
-    async getVote(req: express.Request, res: express.Response) {
-        let voteId: string = req.params.VoteID as string
-        const vote = await db.votes.findByPk(voteId)
-        if (!vote) {
-            res.status(404).send({error: `Vote with this ID is not found. ${voteId}`})
-        }
-        return vote
-    },
-
     async modifyById(req: express.Request, res: express.Response){
         //must be admin
         if (!res.locals.userId) {
             return res.status(403).send({error: "Access Denied"})
-        }
-        const handler = await db.users.findByPk(res.locals.userId)
-        if (handler?.UserStatus != "admin") {
-            return res.status(403).send({error: "You don't have permission to modify this Vote"})
         }
 
         const requiredFields = ["VoteType", "VoteOutcome", "MinVotes"]
@@ -90,8 +77,8 @@ const VotesController = {
         const modifiedVote = {
             VoteType: req.body.VoteType || voteToBeModified.VoteType,
             VoteOutcome: req.body.VoteOutcome || voteToBeModified.VoteOutcome,
-            VoteOptions: req.body.VoteOptions || voteToBeModified.VoteOptions
-            
+            VoteOptions: req.body.VoteOptions || voteToBeModified.VoteOptions,
+            MinVotes: req.body.MinVotes || voteToBeModified.MinVotes
         }
 
         await db.votes.update(modifiedVote,
@@ -102,6 +89,34 @@ const VotesController = {
         return res.location(`${Utilities.getBaseUrl(req)}/votes/${voteToBeModified}`)
         .status(201)
         .send(modifiedVote)
+    },
+
+    async deleteById(req: express.Request, res: express.Response){
+        if (!res.locals.userId){
+            return res.status(403).send({error: "Access Denied"})
+        }
+
+        if (!req.params.VoteID) {
+            return res.status(400).send({error: "No id provided."})
+        }
+
+        const voteToBeDeleted = await VotesController.getVote(req, res)
+
+        if (!voteToBeDeleted){
+            return;
+        }
+
+        await voteToBeDeleted.destroy();
+        return res.status(204).send({error: "No content"})
+    },
+
+    async getVote(req: express.Request, res: express.Response) {
+        let voteId: string = req.params.VoteID as string
+        const vote = await db.votes.findByPk(voteId)
+        if (!vote) {
+            res.status(404).send({error: `Vote with this ID is not found. ${voteId}`})
+        }
+        return vote
     }
 }
 

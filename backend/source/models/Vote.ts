@@ -41,7 +41,7 @@ export default function initVoteModel(sequelize: Sequelize) {
             defaultValue: "Options"
         },
         MinVotes: {
-            type: DataTypes.NUMBER,
+            type: DataTypes.INTEGER,
             allowNull: false,
             defaultValue: 1
         },
