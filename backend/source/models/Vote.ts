@@ -4,11 +4,12 @@ import type { InferAttributes, InferCreationAttributes, CreationOptional, Sequel
 
 export class Vote extends Model<InferAttributes<Vote>, InferCreationAttributes<Vote>>
 {
-    declare VoteID: CreationOptional<string>
     declare VoteType: string
     declare VoteOutcome: string
-    declare VoteOptions: string
     declare MinVotes: number
+    
+    declare VoteID: CreationOptional<string>
+    declare VoteOptions: CreationOptional<string>
     declare UserID: CreationOptional<string>
     declare TargetUserID: CreationOptional<string | null>
     declare GameSessionID: CreationOptional<string>
@@ -26,31 +27,38 @@ export default function initVoteModel(sequelize: Sequelize) {
         },
         VoteType: {
             type: DataTypes.STRING,
-            allowNull: false
+            allowNull: false,
+            defaultValue: "Kick"
         },
         VoteOutcome: {
             type: DataTypes.STRING,
-            allowNull: false
+            allowNull: false,
+            defaultValue: "Successful"
         },
         VoteOptions: {
             type: DataTypes.STRING,
-            allowNull: false
+            allowNull: false,
+            defaultValue: "Options"
         },
         MinVotes: {
             type: DataTypes.NUMBER,
-            allowNull: false
+            allowNull: false,
+            defaultValue: 1
         },
         UserID: {
             type: DataTypes.STRING,
-            allowNull: false
+            allowNull: false,
+            defaultValue: DataTypes.UUIDV4
         },
         TargetUserID: {
             type: DataTypes.STRING,
-            allowNull: true
+            allowNull: true,
+            defaultValue: DataTypes.UUIDV4
         },
         GameSessionID: {
             type: DataTypes.STRING,
-            allowNull: false
+            allowNull: false,
+            defaultValue: DataTypes.UUIDV4
         },
         createdAt: DataTypes.DATE,
         updatedAt: DataTypes.DATE
@@ -60,4 +68,5 @@ export default function initVoteModel(sequelize: Sequelize) {
         sequelize,
         modelName: "Vote",
     })
+    return Vote;
 }
