@@ -10,7 +10,7 @@ export const usersServices = {
     // getById(id: string): Promise<User> {
     //     return apiFetch<User>(`/users/${id}`)
     // },
-    register(user:UserRegister): Promise<void> {
+    register(user:UserRegister): Promise<User> {
         return apiFetch<User>("/users", {
             method: "POST",
             headers: {

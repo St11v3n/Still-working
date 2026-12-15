@@ -25,6 +25,6 @@ export function useAuth() {
     return {
         user: readonly(user),
         setUser,
-        //logout
+        logout
     }
 }
