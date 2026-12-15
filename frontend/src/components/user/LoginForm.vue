@@ -36,7 +36,7 @@ const handleLogin = async () => {
     <section>
         <h2>Log in</h2>
         <p class="?" >Input your info to access the platform</p>
-        <form @submit.prevent=""handleLogin>
+        <form @submit.prevent="handleLogin">
             <div class="group" style="width: 400px">
                 <label for="EmailAddress">Email Address:</label><br/>
                 <input id="UserName" type="text" v-model="email" required/><br/><br/>

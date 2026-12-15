@@ -1,5 +1,8 @@
 <script setup lang="ts">
 
+import {useAuth} from "@/composables/useAuth"
+const {user/*, logout/*} = useAuth()
+
 </script>
 
 
@@ -11,6 +14,7 @@
         <div>
           <RouterLink class="?" to="/users">Users</RouterLink>
           <RouterLink class="?" to="/register">Sign up</RouterLink>
+          <RouterLink class="?" to="/login">Sign up</RouterLink>
         </div>
       </nav>
     </header>
