@@ -34,20 +34,33 @@ const handleLogin = async () => {
 
 <template>
     <section>
-        <h2>Log in</h2>
-        <p class="?" >Input your info to access the platform</p>
-        <form @submit.prevent="handleLogin">
-            <div class="group" style="width: 400px">
-                <label for="EmailAddress">Email Address:</label><br/>
-                <input id="UserName" type="text" v-model="email" required/><br/><br/>
-            </div>
+        <div class="background">
+            <div class="window glass active" style="max-width: 100%">
+                <div class="title-bar">
+                <div class="title-bar-text">Please Register!</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize"></button>
+                    <button aria-label="Close"></button>
+                </div>
+                </div>
+                <div class="window-body has-space">
+                
+                <h2>Log in</h2>
+                <p class="?" >Input your info to access the platform</p>
+                <form @submit.prevent="handleLogin">
+                    <div class="group" style="width: 400px">
+                        <label for="EmailAddress">Email Address:</label><br/>
+                        <input id="UserName" type="text" v-model="email" required/><br/><br/>
+                    </div>
 
-            <div class="group" style="width: 400px">
-                <label for="Password">Password:</label><br/>
-                <input id="Password" type="text" v-model="password" required/><br/><br/>
-            </div>
+                    <div class="group" style="width: 400px">
+                        <label for="Password">Password:</label><br/>
+                        <input id="Password" type="text" v-model="password" required/><br/><br/>
+                    </div>
 
-            <button type="submit" :disabled="saving">{{ saving ? "Logging in, ples hold" : "Log In" }}</button>
-        </form>
+                    <button type="submit" :disabled="saving">{{ saving ? "Logging in, ples hold" : "Log In" }}</button>
+                </form>
+            </div>
+        </div>
     </section>
 </template>
