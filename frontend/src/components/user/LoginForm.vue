@@ -34,7 +34,7 @@ const handleLogin = async () => {
 
 <template>
     <section>
-        <div class="background">
+        <div class="background"> 
             <div class="window glass active" style="max-width: 100%">
                 <div class="title-bar">
                 <div class="title-bar-text">Please Register!</div>
@@ -60,7 +60,9 @@ const handleLogin = async () => {
 
                     <button type="submit" :disabled="saving">{{ saving ? "Logging in, ples hold" : "Log In" }}</button>
                 </form>
+                </div>
             </div>
         </div>
+            
     </section>
 </template>

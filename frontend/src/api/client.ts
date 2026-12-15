@@ -13,7 +13,7 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
     } )
     if (response.status == 401) {
         const currentPath = router.currentRoute.value.fullPath
-        if (router.currentRouter.value.name !== "login") {
+        if (router.currentRoute.value.name !== "login") {
             router.push ({name: "login", query: {redirect:currentPath}})
         }
         throw new Error("Authentication required!!!!!!!!!!!")

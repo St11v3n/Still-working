@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from "vue"
-import {usersServices} from "@/services/usersServices"
+import {usersServices} from "@/services/userServices"
 import type { UserRegister } from "@/types/User";
 import router from "@/router"
 
@@ -24,7 +24,7 @@ function emptyUser(): UserRegister {
         UserCollectionID: null,
         ReviewListID: null,
         Password: "",
-        PasswordConfirmed: ""
+        PasswordConfirmation: ""
 
     }
 }
@@ -83,7 +83,7 @@ async function register() {
                     </div>
                     <div class="group" style="width: 400px">
                     <label for="PasswordConfirmation">Input new password:</label><br/>
-                    <input id="PasswordConfirmed" type="text" v-model="form.PasswordConfirmed" 
+                    <input id="PasswordConfirmed" type="text" v-model="form.PasswordConfirmation" 
                     required/><br/><br/></div>
                     <button type="submit" :disabled="saving">{{ saving ? "Registering user, please hold":"Register" }}</button><br/><br/>
                 </form>
