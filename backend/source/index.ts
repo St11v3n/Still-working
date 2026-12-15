@@ -11,7 +11,7 @@ const port = process.env.PORT;
 const host = "localhost";
 
 const app = express();
-const frontendURL = "https://localhost:8080" //-process.env.FRONTEND_URL
+const frontendURL = process.env.FRONTEND_URL //-process.env.FRONTEND_URL
 
 if (!process.env.JWT_SECRET || !frontendURL){
     throw new Error ("Codemonkey, yes, you, configure meee, I am missing my secret!!!! and front end address!!!!")

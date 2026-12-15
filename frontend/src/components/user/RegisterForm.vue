@@ -1,14 +1,14 @@
-<script lang="ts">
-import {ref, onMounted, watch} from "vue"
-import {userServices} "from @/services/usersServices"
-import type {UserRegister} from "@/types/User";
+<script setup lang="ts">
+import { ref, onMounted, watch } from "vue"
+import {usersServices} from "@/services/usersServices"
+import type { UserRegister } from "@/types/User";
 import router from "@/router"
 
-const props = defineProps <{
- userId?: string | null
+const props = defineProps<{
+    userId?: string | null
 }>()
 
-const emit = defineEmits <{
+const emit = defineEmits<{
     saved:[]
 }>()
 
@@ -25,39 +25,36 @@ function emptyUser(): UserRegister {
         ReviewListID: null,
         Password: "",
         PasswordConfirmed: ""
+
     }
 }
 const form = ref<UserRegister>(emptyUser())
 
 async function register() {
     saving.value = true,
-    error.value = "",
+    error.value = ""
 
     try {
-        await userServices.register(form.value)
+        await usersServices.register(form.value)
         router.replace("/login")
 
     } catch (err) {
         error.value = "Saving has failed"
         if (err instanceof Error) {
             console.error(err.message)
-        }    else {
-            console.error("An unknown error has occurred:", err)
+        } else {
+            console.error("An unknown error has occurred: ", err)
         }
-    }    finally {
+    } finally {
         saving.value = false
     }
-        
-    
-    
 }
+
 
 </script>
 
 <template>
-
     <section>
-
         <div class="background">
         <div class="window glass active" style="max-width: 100%">
             <div class="title-bar">
@@ -71,27 +68,28 @@ async function register() {
             <p>
                 <h2>Input your personal and very very pricate data:</h2><br/><br/>
                 <form @submit.prevent="register">
-                    <div class="group" style="width: 400px"
-                    
+                    <div class="group" style="width: 400px">
                         <label for="EmailAddress">Email address:</label><br/>
-                        <input id="EmailAddress" v-model="form.EmailAddress" required/><br/><br/>
+                        <input id="EmailAddress" type="text"v-model="form.EmailAddress" required/><br/><br/>
                     </div>
                     
+                    <div class="group" style="width: 400px">
                     <label for="UserName">User name:</label><br/>
-                    <input id="UserName" v-model="form.UserName" required/><br/><br/>
+                    <input id="UserName" type="text" v-model="form.UserName" required/><br/><br/>
+                    </div>
+                    <div class="group" style="width: 400px">
                     <label for="Password">Input new password:</label><br/>
-                    <input id="Password" v-model="form.Password" required/><br/><br/>
+                    <input id="Password" type="text" v-model="form.Password" required/><br/><br/>
+                    </div>
+                    <div class="group" style="width: 400px">
                     <label for="PasswordConfirmation">Input new password:</label><br/>
-                    <input id="PasswordConfirmatin" v-model="form.PasswordConfirmation" required/><br/><br/>
-                    <button type="submit" :disabled="saving">{{saving ? "Registering user, please
-                     hold":"Register"}}</button><br/><br/>
-                    
+                    <input id="PasswordConfirmed" type="text" v-model="form.PasswordConfirmed" 
+                    required/><br/><br/></div>
+                    <button type="submit" :disabled="saving">{{ saving ? "Registering user, please hold":"Register" }}</button><br/><br/>
                 </form>
             </p>
             </div>
         </div>
         </div>
-
     </section>
-
 </template>
