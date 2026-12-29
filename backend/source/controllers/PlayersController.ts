@@ -96,6 +96,27 @@ const PlayersController = {
 
     },
 
+    async deleteById(req: express.Request, res: express.Response) {
+        //must be admin
+        if(!res.locals.userId) {
+            return res.status(403).send({error: "Access Denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error: "Access Denied, missing credentials"})            
+        }
+        if (!req.params.PlayerID) {
+            return res.status(400).send({error:"No PlayerID provided."})
+        }
+
+        const playerToBeDeleted = await PlayersController.getPlayer(req, res)
+        if (!playerToBeDeleted) {
+            return;
+        }
+        await playerToBeDeleted.destroy();
+        return res.status(204).send({error:"No content"})
+    },
+
     async getPlayer(req: express.Request, res: express.Response) {
         let playerID: string = req.params.PlayerID as string
         const player = await db.players.findByPk(playerID)
