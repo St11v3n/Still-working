@@ -11,4 +11,7 @@ router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, Player
 //getall
 router.get("/", (req, res, next) => {next()}, PlayersController.getall)
 
+//getbyid
+router.get("/:PlayerID", (req, res, next) => {next()}, PlayersController.getById)
+
 export default router;
