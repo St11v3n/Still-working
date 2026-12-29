@@ -17,4 +17,7 @@ router.get("/:PlayerID", (req, res, next) => {next()}, PlayersController.getById
 //modifybyid
 router.put("/:PlayerID", (req, res, next) => {next()}, jwtAuth, checkRequestBody, PlayersController.modifyById)
 
+//deletebyid
+router.delete("/:PlayerID", (req, res, next) => {next()}, jwtAuth, PlayersController.deleteById)
+
 export default router;
