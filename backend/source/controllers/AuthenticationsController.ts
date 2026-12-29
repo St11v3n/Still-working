@@ -5,7 +5,7 @@ import JWT from "jsonwebtoken"
 
 const AuthenticationsController = {
     async newToken(req: express.Request, res: express.Response){
-        const requiredFields = ["EmailAdress", "Password"]
+        const requiredFields = ["EmailAddress", "Password"]
         const missingFields = requiredFields.filter(field => !req.body?.[field])
 
         if (missingFields.length > 0){
@@ -81,8 +81,8 @@ const AuthenticationsController = {
         }
         return res.status(200).send({
             id: user.id,
-            USerName: user.UserName,
-            EmailAdress: user.EmailAddress,
+            UserName: user.UserName,
+            EmailAddress: user.EmailAddress,
             UserStatus: user.UserStatus
         })
     },
