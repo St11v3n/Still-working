@@ -33,6 +33,16 @@ const PlayersController = {
         .send({"OK":"OK"})
         .status(201);
     },
+
+    async getall(req: express.Request, res: express.Response) {
+        const players = await db.players.findAll();
+        return res.status(200).send(
+            players.map(
+                ({PlayerID, id, GameSessionID, HeartsLeft}) => 
+                    {return{PlayerID, id, GameSessionID, HeartsLeft}}
+            )
+        )
+    }
     
 }
 
