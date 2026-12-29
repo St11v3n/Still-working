@@ -42,6 +42,24 @@ const PlayersController = {
                     {return{PlayerID, id, GameSessionID, HeartsLeft}}
             )
         )
+    },
+
+    async getById(req: express.Request, res: express.Response) {
+        const player = await PlayersController.getPlayer(req, res)
+        if (!player) {
+            return
+        }
+        return res.status(200).send(player)
+    },
+
+    async getPlayer(req: express.Request, res: express.Response) {
+        let playerID: string = req.params.PlayerID as string
+        const player = await db.players.findByPk(playerID)
+        if (!player) {
+            res.status(404).send({error:`Player with this ID is not found. ${playerID}`})
+            return null
+        }
+        return player
     }
     
 }
