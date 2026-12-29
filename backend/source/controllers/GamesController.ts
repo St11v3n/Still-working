@@ -16,7 +16,7 @@ const GamesController = {
         }
 
         //check content
-        const requiredFields = ["GameID", "GameType", "PlayerCount", "SessionType", "GameLength", "AdminID"]
+        const requiredFields = ["GameType", "PlayerCount", "SessionType", "GameLength", "AdminID"]
 
         const missingFields = requiredFields.filter(field => !req.body[field])
 
@@ -32,7 +32,7 @@ const GamesController = {
             PlayerCount: req.body.PlayerCount,
             SessionType: req.body.SessionType,
             GameLength: req.body.GameLength,
-            AdminID: uuidv7()
+            AdminID: req.body.AdminID
         }
 
         const createdGame = await db.games.create(newGame)
