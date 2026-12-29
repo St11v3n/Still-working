@@ -34,7 +34,7 @@ const UsersController = {
             id: uuidv7(),
             UserName: req.body.UserName,
             EmailAddress: req.body.EmailAddress,
-            UserStatus: "unverified",
+            UserStatus:  req.body.UserStatus || "unverified" ,
             PasswordHash: passwordHASH
         })
 
@@ -42,38 +42,39 @@ const UsersController = {
     },
     // kõikide kasutajate mõningase info meetod
     async getall(req: express.Request, res: express.Response) {
+        //kas userid on puudu
         if (!res.locals.userId) {
-            return res.status(403).send({
-                error: "Access denied"
-            })
-            const handler = await db.users.findByPk(res.locals.userId)
-            if (handler?.UserStatus === "admin"){
-                const users = await db.users.findAll();
-                return res.status(200).send(
-                    users.map(
-                        ({id, UserName, EmailAddress, UserStatus}) => 
-                            {return {id, UserName, EmailAddress, UserStatus}}
-                    )
-                )
-            }
-            else 
-            {
-                const users = [handler!]
-                return res.status(200).send(
-                    users.map(
-                        ({id, UserName, EmailAddress, UserStatus}) => 
-                            {return {id, UserName, EmailAddress, UserStatus}}
-                    )
-                )
-            }         
-            if (!handler){
-                return res.status(403).send({
-                    error: "Access denied"
-                })
-            }
+            console.log("no id")
+            return res.status(403).send({error:"Access Denied"})
         }
-        
-
+        //kas user on leitav
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (!handler) {
+            console.log("no handler")
+            return res.status(403).send({error:"Access Denied"})
+        }
+        //kui on admin
+        if(handler?.UserStatus === "admin"){
+            const users = await db.users.findAll();
+            return res.status(200).send(
+                users.map(
+                    ({id, UserName, UserStatus, EmailAddress}) => 
+                        {return {id, UserName, UserStatus, EmailAddress}}
+                )
+            )
+            
+        }
+        else //kui on tavakasutaja
+        {
+            console.log("is account")
+            const users = [handler]
+            return res.status(200).send(
+                users.map(
+                    ({id, UserName, UserStatus, EmailAddress}) => 
+                        {return {id, UserName, UserStatus, EmailAddress}}
+                ))
+                
+        }
     },
     async getById(req: express.Request, res: express.Response){
         if (!res.locals.userId) {
