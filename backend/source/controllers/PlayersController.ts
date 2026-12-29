@@ -1,0 +1,39 @@
+import * as express from "express"
+import {db} from "../db.ts"
+import Utillities from "./Utilities.ts"
+import {v7 as uuidv7} from "uuid"
+import {Player} from "../models/Player.ts"
+
+const PlayersController = {
+    async create(req: express.Request, res: express.Response) {
+
+        //check content
+        const requiredFields = ["id", "GameSessionID", "HeartsLeft"]
+
+        const missingFields = requiredFields.filter(field => !req.body[field])
+
+        if (missingFields.length > 0) {
+            return res.status(400).send ({
+                error: "Missing parameters, please review data",
+                missing: missingFields
+            })
+        }
+        const newPlayer = {
+            PlayerID: uuidv7(),
+            id: req.body.id,
+            GameSessionID: req.body.GameSessionID,
+            HeartsLeft: req.body.HeartsLeft
+            
+        }
+
+        const createdPlayer = await db.players.create(newPlayer)
+
+        return res
+        .location(`${Utillities.getBaseUrl(req)}/players/${createdPlayer.PlayerID}`)
+        .send({"OK":"OK"})
+        .status(201);
+    },
+    
+}
+
+export default PlayersController
