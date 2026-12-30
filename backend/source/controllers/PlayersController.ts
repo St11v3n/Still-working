@@ -63,7 +63,7 @@ const PlayersController = {
         }
 
         const requiredFields = ["id","GameSessionID","HeartsLeft"]
-        const missingFields = requiredFields.filter(field => !req.body[field])
+        const missingFields = requiredFields.filter(field => req.body[field] === undefined || req.body[field] === null)
 
         if(missingFields.length > 0) {
             return res.status(400)
