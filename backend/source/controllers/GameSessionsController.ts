@@ -50,6 +50,24 @@ const GameSessionsController = {
             )
         )
     },
+
+    async getById(req: express.Request, res: express.Response) {
+        const gamesession = await GameSessionsController.getGameSession(req, res)
+        if (!gamesession) {
+            return
+        }
+        return res.status(200).send(gamesession)
+    },
+
+    async getGameSession(req: express.Request, res: express.Response) {
+        let gamesessionID: string = req.params.GameSessionID as string
+        const gamesession = await db.gamesessions.findByPk(gamesessionID)
+        if (!gamesession) {
+            res.status(404).send({error:`Player with this ID is not found. ${gamesessionID}`})
+            return null
+        }
+        return gamesession
+    }
     
 }
 
