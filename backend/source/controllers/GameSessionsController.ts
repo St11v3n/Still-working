@@ -16,7 +16,7 @@ const GameSessionsController = {
         }
 
         //check content
-        const requiredFields = ["GameID", "LeaderboardID", "Start_Time", "End_Time"]
+        const requiredFields = ["GameID", "LeaderboardID"]
 
         const missingFields = requiredFields.filter(field => !req.body[field])
 
@@ -29,8 +29,8 @@ const GameSessionsController = {
         const newGameSession = {
             GameID: uuidv7(),
             LeaderboardID: req.body.LeaderboardID,
-            Start_Time: req.body.Start_Time,
-            End_Time: req.body.End_Time,
+            Start_Time: new Date(),
+            End_Time: null
         }
 
         const createdGameSession = await db.gamesessions.create(newGameSession)
