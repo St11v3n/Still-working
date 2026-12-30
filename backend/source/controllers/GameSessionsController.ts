@@ -59,11 +59,56 @@ const GameSessionsController = {
         return res.status(200).send(gamesession)
     },
 
+    async modifyById(req: express.Request, res:express.Response) {
+        //must be admin
+        if(!res.locals.userId) {
+            return res.status(403).send({error: "Access Denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error: "Access Denied, missing credentials"})            
+        }
+
+        const requiredFields = ["GameID","LeaderboardID", "Start_Time", "End_Time"]
+        const missingFields = requiredFields.filter(field => !req.body[field])
+
+        if(missingFields.length > 0) {
+            return res.status(400)
+            .send({
+                    error:"Missing parameters, please review data",
+                    missing: missingFields
+                })
+        }
+
+        const gamesessionToBeModified = await GameSessionsController.getGameSession(req, res)
+        if (!gamesessionToBeModified) {
+            return res.status(404).send({error: `Player with this ID is not found. ${req.params.GameSessionID}`})
+        }
+
+        const modifiedGameSession = {
+            GameID: req.body.GameID || gamesessionToBeModified.GameID,
+            LeaderboardID: req.body.LeaderboardID || gamesessionToBeModified.LeaderboardID,
+            Start_Time: gamesessionToBeModified.Start_Time,
+            End_Time: req.body.End_Time || gamesessionToBeModified.End_Time,
+            updatedAt: new Date()
+        }
+
+        await db.gamesessions.update(modifiedGameSession, 
+            {where: 
+                {GameSessionID:req.params.GameSessionID}
+            })
+
+        return res.location(`${Utillities.getBaseUrl(req)}/gamesessions/${gamesessionToBeModified}`)
+        .status(201)
+        .send(modifiedGameSession)
+
+    },
+
     async getGameSession(req: express.Request, res: express.Response) {
         let gamesessionID: string = req.params.GameSessionID as string
         const gamesession = await db.gamesessions.findByPk(gamesessionID)
         if (!gamesession) {
-            res.status(404).send({error:`Player with this ID is not found. ${gamesessionID}`})
+            res.status(404).send({error:`GameSession with this ID is not found. ${gamesessionID}`})
             return null
         }
         return gamesession
