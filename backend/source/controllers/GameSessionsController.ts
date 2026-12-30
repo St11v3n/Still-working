@@ -40,6 +40,17 @@ const GameSessionsController = {
         .send({"OK":"OK"})
         .status(201);
     },
+
+    async getall(req: express.Request, res: express.Response) {
+        const gamesessions = await db.gamesessions.findAll();
+        return res.status(200).send(
+            gamesessions.map(
+                ({GameSessionID, GameID, LeaderboardID, Start_Time, End_Time}) => 
+                    {return{GameSessionID, GameID, LeaderboardID, Start_Time, End_Time}}
+            )
+        )
+    },
+    
 }
 
 export default GameSessionsController
