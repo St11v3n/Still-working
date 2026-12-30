@@ -4,6 +4,7 @@ import {Sequelize, DataTypes} from "sequelize"
 import UserModel from "./models/User.ts"
 import GameModel from "./models/Game.ts"
 import PlayerModel from "./models/Player.ts"
+import GameSessionModel from "./models/GameSession.ts"
 
 const sequelize = new Sequelize(
     process.env.DB_NAME!,
@@ -30,6 +31,7 @@ const connect = async (): Promise<void> => {
 const _User = UserModel(sequelize)
 const _Game = GameModel(sequelize)
 const _Player = PlayerModel(sequelize)
+const _GameSession = GameSessionModel(sequelize)
 
 //andmebaasi instants ja seostused
 
@@ -38,7 +40,8 @@ const db = {
      //(modelobj)
      users: _User,
      games: _Game,
-     players: _Player
+     players: _Player,
+     gamesessions: _GameSession
 }
 
 const sync = async(): Promise<void> => {
