@@ -17,4 +17,7 @@ router.get("/:GameSessionID", (req, res, next) => {next()}, GameSessionsControll
 //modifyById
 router.put("/:GameSessionID", (req, res, next) => {next()}, jwtAuth, checkRequestBody, GameSessionsController.modifyById)
 
+//deleteById
+router.delete("/:GameSessionID", (req, res, next) => {next()}, jwtAuth, GameSessionsController.deleteById)
+
 export default router
