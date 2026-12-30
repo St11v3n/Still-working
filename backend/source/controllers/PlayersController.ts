@@ -117,6 +117,33 @@ const PlayersController = {
         return res.status(204).send({error:"No content"})
     },
 
+    async delete_Player_With_Zero_Hearts(req: express.Request, res: express.Response) {
+        const player = await PlayersController.getPlayer(req, res)
+
+        if (!player) {
+            return
+        }
+
+        if (player.HeartsLeft === undefined || player.HeartsLeft === null)
+        {
+            return res.status(400).send({error: "No HeartsLeft provided."})
+        }
+
+        if (player.HeartsLeft <= 0)
+        {
+            await player.destroy()
+
+            return res.status(204).send({error: "No hearts left."})
+        }
+
+        else
+        {
+            return res.status(400).send({error: "Player still has hearts."})
+        }
+
+
+    },
+
     async getPlayer(req: express.Request, res: express.Response) {
         let playerID: string = req.params.PlayerID as string
         const player = await db.players.findByPk(playerID)
@@ -126,6 +153,8 @@ const PlayersController = {
         }
         return player
     }
+
+    
     
 }
 
