@@ -11,7 +11,10 @@ router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, GameSe
 //getall
 router.get("/", (req, res, next) => {next()}, GameSessionsController.getall)
 
-//getall
+//getById
 router.get("/:GameSessionID", (req, res, next) => {next()}, GameSessionsController.getById)
+
+//modifyById
+router.put("/:GameSessionID", (req, res, next) => {next()}, jwtAuth, checkRequestBody, GameSessionsController.modifyById)
 
 export default router
