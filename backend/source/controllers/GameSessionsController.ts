@@ -104,6 +104,27 @@ const GameSessionsController = {
 
     },
 
+    async deleteById(req: express.Request, res: express.Response) {
+        //must be admin
+        if(!res.locals.userId) {
+            return res.status(403).send({error: "Access Denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error: "Access Denied, missing credentials"})            
+        }
+        if (!req.params.GameSessionID) {
+            return res.status(400).send({error:"No GameSessionID provided."})
+        }
+
+        const gamesessionToBeDeleted = await GameSessionsController.getGameSession(req, res)
+        if (!gamesessionToBeDeleted) {
+            return;
+        }
+        await gamesessionToBeDeleted.destroy();
+        return res.status(204).send({error:"No content"})
+    },
+
     async getGameSession(req: express.Request, res: express.Response) {
         let gamesessionID: string = req.params.GameSessionID as string
         const gamesession = await db.gamesessions.findByPk(gamesessionID)
