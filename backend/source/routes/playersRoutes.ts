@@ -20,4 +20,7 @@ router.put("/:PlayerID", (req, res, next) => {next()}, jwtAuth, checkRequestBody
 //deletebyid
 router.delete("/:PlayerID", (req, res, next) => {next()}, jwtAuth, PlayersController.deleteById)
 
+//delete_when_no_hearts_left
+router.delete("/no-hearts/:PlayerID", (req, res, next) => {next()}, jwtAuth, PlayersController.delete_Player_With_Zero_Hearts)
+
 export default router;
