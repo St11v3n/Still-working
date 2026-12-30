@@ -8,4 +8,7 @@ const router = express.Router();
 
 router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, GameSessionsController.create)
 
+//getall
+router.get("/", (req, res, next) => {next()}, GameSessionsController.getall)
+
 export default router
