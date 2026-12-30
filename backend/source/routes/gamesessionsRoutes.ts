@@ -11,4 +11,7 @@ router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, GameSe
 //getall
 router.get("/", (req, res, next) => {next()}, GameSessionsController.getall)
 
+//getall
+router.get("/:GameSessionID", (req, res, next) => {next()}, GameSessionsController.getById)
+
 export default router
