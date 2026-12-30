@@ -9,11 +9,11 @@ export class GameSession extends Model<InferAttributes<GameSession>, InferCreati
     declare GameID : string
     declare LeaderboardID : string
     declare Start_Time : Date
-    declare End_Time : Date
     
 
     //canhave
     declare GameSessionID : CreationOptional<string>; 
+    declare End_Time : CreationOptional<Date | null>
 
     //dbhas
     declare createdAt: CreationOptional<Date>
@@ -47,9 +47,9 @@ export default function initGameSessionModel(sequelize: Sequelize) {
 
             End_Time: {
                 type: DataTypes.DATE,
-                allowNull: false
+                allowNull: true
             },
-            
+
             createdAt: DataTypes.DATE,
             updatedAt: DataTypes.DATE
         },
