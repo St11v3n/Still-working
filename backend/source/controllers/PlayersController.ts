@@ -81,7 +81,7 @@ const PlayersController = {
         const modifiedPlayer = {
             id: req.body.id || playerToBeModified.id,
             GameSessionID: req.body.GameSessionID || playerToBeModified.GameSessionID,
-            HeartsLeft: req.body.HeartsLeft || playerToBeModified.HeartsLeft,
+            HeartsLeft: req.body.HeartsLeft ?? playerToBeModified.HeartsLeft,
             updatedAt: new Date()
         }
 
