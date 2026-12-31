@@ -11,4 +11,7 @@ router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, Leader
 //getall
 router.get("/", (req, res, next) => {next()}, LeaderboardsController.getall)
 
+//getById
+router.get("/:id", (req, res, next) => {next()}, LeaderboardsController.getById)
+
 export default router
