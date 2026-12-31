@@ -4,6 +4,7 @@ import usersRoutes from "./usersRoutes.ts"
 import gamesRoutes from "./gamesRoutes.ts"
 import playersRoutes from "./playersRoutes.ts"
 import gamesessionsRoutes from "./gamesessionsRoutes.ts"
+import leaderboardsRoutes from "./leaderboardsRoutes.ts"
 
 export default (app: express.Application): void => {
     //globaalne error 500
@@ -23,4 +24,7 @@ export default (app: express.Application): void => {
 
     //gamesession routes
     app.use("/gamesessions", (req, res, next) => {next()}, gamesessionsRoutes)
+
+    //leaderboard routes
+    app.use("/leaderboards", (req, res, next) => {next()}, leaderboardsRoutes)
 }
