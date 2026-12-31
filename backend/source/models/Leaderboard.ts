@@ -6,7 +6,7 @@ import type {Json} from "sequelize/lib/utils"
 export class Leaderboard extends Model<InferAttributes<Leaderboard>, InferCreationAttributes<Leaderboard>>
 {
     //musthave
-    declare UserID : string
+    declare id : string
     declare GameID : string
     declare Rank : number
     declare Score : number
@@ -30,7 +30,7 @@ export default function initLeaderboardModel(sequelize: Sequelize) {
                 primaryKey: true
             },
 
-            UserID: {
+            id: {
                 type: DataTypes.UUID,
                 allowNull: false
             },

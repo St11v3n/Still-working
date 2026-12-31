@@ -17,7 +17,7 @@ const LeaderboardsController = {
         }
 
         //check content
-        const requiredFields = ["UserID", "GameID", "Rank", "Score"]
+        const requiredFields = ["id", "GameID", "Rank", "Score"]
 
         const missingFields = requiredFields.filter(field => !req.body[field])
 
@@ -28,7 +28,7 @@ const LeaderboardsController = {
             })
         }
         const newLeaderboard = {
-            UserID: req.body.UserID,
+            id: req.body.UserID,
             GameID: req.body.GameID,
             Rank: req.body.Rank,
             Score: req.body.Score
