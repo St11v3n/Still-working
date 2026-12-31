@@ -126,6 +126,38 @@ const LeaderboardsController = {
         return res.status(204).send({error:"No content"})
     },
 
+    async tie_ranks_to_highest_scores(req: express.Request, res: express.Response) {
+
+        //must be admin
+        if(!res.locals.userId) {
+            return res.status(403).send({error:"Access Denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error:"Access Denied, missing credentials"})
+        }
+
+        const leaderboards = await db.leaderboards.findAll({where: {GameID: req.params.GameID}, order: [["Score", "DESC"]]});
+
+        if (leaderboards.length === 0)
+        {
+            return res.status(404).send({error: "No leaderboards found."})
+        }
+        
+        let rank = 1;
+
+        for (const leaderboard of leaderboards)
+        {
+            leaderboard.Rank = rank;
+
+            await leaderboard.save();
+
+            rank += 1;
+        }
+
+        return res.status(200).send(leaderboards);
+    },
+
     async getLeaderboard(req: express.Request, res: express.Response) {
         let leaderboardID: string = req.params.LeaderboardID as string
         const leaderboard = await db.leaderboards.findByPk(leaderboardID)
