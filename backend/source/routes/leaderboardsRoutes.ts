@@ -20,4 +20,8 @@ router.put("/:LeaderboardID", (req, res, next) => {next()}, jwtAuth, checkReques
 //deletebyId
 router.delete("/:LeaderboardID", (req, res, next) => {next()}, jwtAuth, LeaderboardsController.deleteById)
 
+//tie_ranks_to_highest_score
+
+router.put("/tie-rank-to-score/:GameID", (req, res, next) => {next()}, jwtAuth, LeaderboardsController.tie_ranks_to_highest_scores)
+
 export default router
