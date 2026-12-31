@@ -27,7 +27,7 @@ const GameSessionsController = {
             })
         }
         const newGameSession = {
-            GameID: uuidv7(),
+            GameID: req.body.GameID,
             LeaderboardID: req.body.LeaderboardID,
             Start_Time: new Date(),
             End_Time: null
