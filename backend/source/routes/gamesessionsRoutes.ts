@@ -20,4 +20,7 @@ router.put("/:GameSessionID", (req, res, next) => {next()}, jwtAuth, checkReques
 //deleteById
 router.delete("/:GameSessionID", (req, res, next) => {next()}, jwtAuth, GameSessionsController.deleteById)
 
+//modifyById_Only_When_Start_Time_Is_Earlier_Than_End_Time
+router.put("/end-time-check/:GameSessionID", (req, res, next) => {next()}, jwtAuth, checkRequestBody, GameSessionsController.modifyById_Only_When_Start_Time_Is_Earlier_Than_End_Time)
+
 export default router
