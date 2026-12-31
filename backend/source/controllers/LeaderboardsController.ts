@@ -42,15 +42,15 @@ const LeaderboardsController = {
         .status(201);
     },
 
-        async getall(req: express.Request, res: express.Response) {
-            const leaderboards = await db.leaderboards.findAll();
-            return res.status(200).send(
-                leaderboards.map(
-                    ({id, GameID, Rank, Score}) => 
-                        {return{id, GameID, Rank, Score}}
-                )
+    async getall(req: express.Request, res: express.Response) {
+        const leaderboards = await db.leaderboards.findAll();
+        return res.status(200).send(
+            leaderboards.map(
+                ({id, GameID, Rank, Score}) => 
+                    {return{id, GameID, Rank, Score}}
             )
-        }
+        )
+    }
 }
 
 export default LeaderboardsController
