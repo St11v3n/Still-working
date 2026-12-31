@@ -62,7 +62,7 @@ const LeaderboardsController = {
 
     async getLeaderboard(req: express.Request, res: express.Response) {
         let leaderboardID: string = req.params.LeaderboardID as string
-        const leaderboard = await db.players.findByPk(leaderboardID)
+        const leaderboard = await db.leaderboards.findByPk(leaderboardID)
         if (!leaderboard) {
             res.status(404).send({error:`Leaderboard with this ID is not found. ${leaderboardID}`})
             return null
