@@ -17,7 +17,7 @@ const LeaderboardsController = {
         }
 
         //check content
-        const requiredFields = ["UserID", "GameID", "Rank", "Score"]
+        const requiredFields = ["id", "GameID", "Rank", "Score"]
 
         const missingFields = requiredFields.filter(field => !req.body[field])
 
@@ -28,7 +28,7 @@ const LeaderboardsController = {
             })
         }
         const newLeaderboard = {
-            UserID: req.body.UserID,
+            id: req.body.id,
             GameID: req.body.GameID,
             Rank: req.body.Rank,
             Score: req.body.Score
@@ -41,6 +41,16 @@ const LeaderboardsController = {
         .send({"OK":"OK"})
         .status(201);
     },
+
+        async getall(req: express.Request, res: express.Response) {
+            const leaderboards = await db.leaderboards.findAll();
+            return res.status(200).send(
+                leaderboards.map(
+                    ({id, GameID, Rank, Score}) => 
+                        {return{id, GameID, Rank, Score}}
+                )
+            )
+        }
 }
 
 export default LeaderboardsController
