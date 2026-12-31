@@ -105,6 +105,27 @@ const LeaderboardsController = {
 
     },
 
+    async deleteById(req: express.Request, res: express.Response) {
+        //must be admin
+        if(!res.locals.userId) {
+            return res.status(403).send({error: "Access Denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error: "Access Denied, missing credentials"})            
+        }
+        if (!req.params.LeaderboardID) {
+            return res.status(400).send({error:"No LeaderboardID provided."})
+        }
+
+        const leaderboardToBeDeleted = await LeaderboardsController.getLeaderboard(req, res)
+        if (!leaderboardToBeDeleted) {
+            return;
+        }
+        await leaderboardToBeDeleted.destroy();
+        return res.status(204).send({error:"No content"})
+    },
+
     async getLeaderboard(req: express.Request, res: express.Response) {
         let leaderboardID: string = req.params.LeaderboardID as string
         const leaderboard = await db.leaderboards.findByPk(leaderboardID)
