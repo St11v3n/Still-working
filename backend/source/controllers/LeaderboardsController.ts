@@ -42,15 +42,36 @@ const LeaderboardsController = {
         .status(201);
     },
 
-        async getall(req: express.Request, res: express.Response) {
-            const leaderboards = await db.leaderboards.findAll();
-            return res.status(200).send(
-                leaderboards.map(
-                    ({id, GameID, Rank, Score}) => 
-                        {return{id, GameID, Rank, Score}}
-                )
+    async getall(req: express.Request, res: express.Response) {
+        const leaderboards = await db.leaderboards.findAll();
+        return res.status(200).send(
+            leaderboards.map(
+                ({id, GameID, Rank, Score}) => 
+                    {return{id, GameID, Rank, Score}}
             )
+        )
+    },
+
+    async getById(req: express.Request, res: express.Response) {
+        const leaderboard = await LeaderboardsController.getLeaderboard(req, res)
+        if (!leaderboard) {
+            return
         }
+        return res.status(200).send(leaderboard)
+    },
+
+    async getLeaderboard(req: express.Request, res: express.Response) {
+        let leaderboardID: string = req.params.LeaderboardID as string
+        const leaderboard = await db.players.findByPk(leaderboardID)
+        if (!leaderboard) {
+            res.status(404).send({error:`Leaderboard with this ID is not found. ${leaderboardID}`})
+            return null
+        }
+        return leaderboard
+    }
+
+
+    
 }
 
 export default LeaderboardsController
