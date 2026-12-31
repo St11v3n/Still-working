@@ -46,7 +46,7 @@ const LeaderboardsController = {
         const leaderboards = await db.leaderboards.findAll();
         return res.status(200).send(
             leaderboards.map(
-                ({id, GameID, Rank, Score}) => 
+                ({LeaderboardID, id, GameID, Rank, Score}) => 
                     {return{id, GameID, Rank, Score}}
             )
         )
