@@ -33,6 +33,18 @@ const GameLobbyController = {
             .send({"OK":"OK"})
             .status(201);
     },
+
+    async getall(req: express.Request, res: express.Response) {
+        const gamelobbies = await db.gamelobby.findAll();
+        return res.status(200).send(
+            gamelobbies.map(
+                ({UserName, PlayerCount}) => 
+                {return{UserName, PlayerCount}}
+            )
+        )
+    },
+
+
 }
 
 export default GameLobbyController

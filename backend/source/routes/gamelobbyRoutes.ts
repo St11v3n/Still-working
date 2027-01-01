@@ -5,7 +5,14 @@ import { GameLobby } from "../models/GameLobby.ts";
 import GameLobbyController from "../controllers/GameLobbyController.ts";
 
 const router = express.Router();
-
+//Create
 router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, GameLobbyController.create)
+//Get all
+router.get("/", (req, res, next) => {next()}, jwtAuth, GameLobbyController.getall)
+//Get by ID
+
+//Modify by ID
+
+//Delete by ID
 
 export default router
