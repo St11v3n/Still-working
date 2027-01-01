@@ -95,6 +95,32 @@ const GameLobbyController = {
             .status(201)
     },
 
+    async deleteById(req: express.Request, res: express.Response) {
+        //Must be Admin
+        if (!res.locals.userId) {
+            return res.status(403).send({error: "Access denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error: "Access denied, missing credentials"})
+        }
+
+        if (!req.params.id) {
+            return res.status(400).send({error: "No id provided"})
+        }
+
+        const gameLobbyToBeDeleted = await GameLobbyController.getGameLobby(req, res)
+
+        if (!gameLobbyToBeDeleted) {
+            return;
+        }
+
+        await db.gamelobby
+            .destroy();
+        return res.status(200).send({message: "No content"})
+    },
+
     async getGameLobby(req: express.Request, res: express.Response) {
         let gameLobbyId: string = req.params.id as string
         const gameLobby = await db.gamelobby.findByPk(gameLobbyId)

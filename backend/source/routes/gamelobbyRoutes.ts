@@ -14,5 +14,6 @@ router.get("/:id", (req, res, next) => {next()}, GameLobbyController.getById)
 //Modify by ID
 router.put("/:id", (req, res, next) => {next()}, jwtAuth, checkRequestBody, GameLobbyController.modifyById)
 //Delete by ID
+router.delete("/:id", (req, res, next) => {next()}, jwtAuth, GameLobbyController.deleteById)
 
 export default router
