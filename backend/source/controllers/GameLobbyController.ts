@@ -38,8 +38,8 @@ const GameLobbyController = {
         const gamelobbies = await db.gamelobby.findAll();
         return res.status(200).send(
             gamelobbies.map(
-                ({UserName, PlayerCount}) => 
-                {return{UserName, PlayerCount}}
+                ({GameLobbyID, UserName, PlayerCount}) => 
+                {return{GameLobbyID, UserName, PlayerCount}}
             )
         )
     },
