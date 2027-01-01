@@ -1,14 +1,19 @@
 # Still-working
 
-
+# Mis on:
 Kuidas projekti käima panna
 
-Ava projekti kaust visual codega
+# Arendajad:
+Risto Kivistik ja Stiiven Ottens
 
-ava kaustas "backend" terminal
-
-sisesta terminali käsklus
+# Kuidas projekt käima panna
+- Ava projekti kaust visual codega
+- Ava kaustas "backend" terminalis
+- Sisesta terminali käsklus
  ´´´
  npm i
  npm run dev
  ´´´
+
+ # ERD
+ 

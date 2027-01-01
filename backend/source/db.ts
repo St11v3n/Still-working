@@ -6,6 +6,7 @@ import GameModel from "./models/Game.ts"
 import PlayerModel from "./models/Player.ts"
 import GameSessionModel from "./models/GameSession.ts"
 import LeaderboardModel from "./models/Leaderboard.ts"
+import GameLobby from "./models/GameLobby.ts"
 
 const sequelize = new Sequelize(
     process.env.DB_NAME!,
@@ -34,6 +35,7 @@ const _Game = GameModel(sequelize)
 const _Player = PlayerModel(sequelize)
 const _GameSession = GameSessionModel(sequelize)
 const _Leaderboard = LeaderboardModel(sequelize)
+const _GameLobby = GameLobby(sequelize)
 
 //andmebaasi instants ja seostused
 
@@ -44,7 +46,8 @@ const db = {
      games: _Game,
      players: _Player,
      gamesessions: _GameSession,
-     leaderboards: _Leaderboard
+     leaderboards: _Leaderboard,
+     gamelobby: _GameLobby
 }
 
 const sync = async(): Promise<void> => {
