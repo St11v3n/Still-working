@@ -52,6 +52,49 @@ const GameLobbyController = {
         return res.status(200).send(gamelobby)
     },
 
+    async modifyById(req: express.Request, res: express.Response) {
+        if (!res.locals.userId) {
+            return res.status(403).send({error: "Access denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error: "Access denied, missing credentials"})
+        }
+
+        const requiredFields = ["GameID", "ChatLogID", "AdminID", "LeaderboardID"]
+
+        const missingFields = requiredFields.filter(field => !req.body[field])
+
+        if (missingFields.length > 0) {
+            return res.status(400)
+            .send ({
+                error: "Missing parameters, please review data",
+                missing: missingFields
+            })
+        }
+
+        const gameLobbyToBeModified = await GameLobbyController.getGameLobby(req, res)
+        if (!gameLobbyToBeModified) {
+            return res.status(404).send({error: `Game Lobby with ID is not found ${req.params.id}`})
+        }
+
+        const modifiedGameLobby = {
+            GameID: req.body.GameID || gameLobbyToBeModified.GameID,
+            ChatLogID: req.body.ChatLogID || gameLobbyToBeModified.ChatLogID,
+            AdminID: req.body.AdminID || gameLobbyToBeModified.AdminID,
+            LeaderboardID: req.body.LeaderboardID || gameLobbyToBeModified.LeaderboardID
+        }
+
+        await db.gamelobby.update(modifiedGameLobby, 
+            {where: 
+                {GameLobbyID: req.params.id}
+            }
+        )
+        return res.location(`${Utilities.getBaseUrl(req)}/gamelobby/${req.params.id}`)
+            .send(modifiedGameLobby)
+            .status(201)
+    },
+
     async getGameLobby(req: express.Request, res: express.Response) {
         let gameLobbyId: string = req.params.id as string
         const gameLobby = await db.gamelobby.findByPk(gameLobbyId)
