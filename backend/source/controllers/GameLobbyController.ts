@@ -44,7 +44,23 @@ const GameLobbyController = {
         )
     },
 
+    async getById(req: express.Request, res: express.Response) {
+        const gamelobby = await GameLobbyController.getGameLobby(req, res)
+        if (!gamelobby) {
+            return
+        }
+        return res.status(200).send(gamelobby)
+    },
 
+    async getGameLobby(req: express.Request, res: express.Response) {
+        let gameLobbyId: string = req.params.id as string
+        const gameLobby = await db.gamelobby.findByPk(gameLobbyId)
+        if (!gameLobby) {
+            res.status(404).send({error: `Game Lobby with ID is not found ${gameLobbyId}`})
+            return null
+        }
+        return gameLobby
+    }
 }
 
 export default GameLobbyController
