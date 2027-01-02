@@ -1,0 +1,17 @@
+import express from "express";
+import checkRequestBody from "../controllers/middleware/checkRequestBody.ts"
+import jwtAuth from "../controllers/middleware/jwtAuth.ts"
+import LobbyPlayerController from "../controllers/LobbyPlayerController.ts";
+
+const router = express.Router();
+//create
+router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, LobbyPlayerController.create)
+//getall
+
+//getbyid
+
+//modifybyid
+
+//deletebyid
+
+export default router;
