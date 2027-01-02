@@ -48,6 +48,49 @@ const LobbyPlayerController = {
         return res.status(200).send(lobbyPlayer)
     },
 
+    async modifyById(req:express.Request, res:express.Response) {
+        //must be admin
+        if(!res.locals.userId) {
+            return res.status(403).send({error: "Access Denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error: "Access Denied, missing admin privileges"})
+        }
+
+        const requiredFields = ["LobbyPlayerID", "UserID", "GameLobbyID"]
+
+        const missingFields = requiredFields.filter(field => !req.body[field])
+
+        if (missingFields.length > 0) {
+            return res.status(400)
+            .send ({
+                error: "Missing parameters, please review data",
+                missing: missingFields
+            })
+        }
+
+        const lobbyPlayerToBeModified = await LobbyPlayerController.getLobbyPlayer(req, res)
+        if (!lobbyPlayerToBeModified) {
+            return res.status(404).send({error: `LobbyPlayer with this ID not found. ${req.params.lobbyPlayerId}`})
+        }
+
+        const modifiedLobbyPlayer = {
+            LobbyPlayerID: req.body.LobbyPlayerID || lobbyPlayerToBeModified.LobbyPlayerID,
+            UserID: req.body.UserID || lobbyPlayerToBeModified.UserID,
+            GameLobbyID: req.body.GameLobbyID || lobbyPlayerToBeModified.GameLobbyID
+        }
+
+        await db.lobbyplayers.update(modifiedLobbyPlayer, 
+            {where: 
+                {LobbyPlayerID: req.params.lobbyPlayerId}
+            })
+
+        return res.location(`${Utillities.getBaseUrl(req)}/lobbyplayers/${lobbyPlayerToBeModified}`)
+        .status(201)
+        .send(modifiedLobbyPlayer)
+    },
+
 
 
     async getLobbyPlayer(req: express.Request, res: express.Response) {
