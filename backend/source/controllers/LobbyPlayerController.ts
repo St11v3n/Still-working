@@ -38,6 +38,25 @@ const LobbyPlayerController = {
                     {return{LobbyPlayerID, UserID, GameLobbyID}}
             )
         )
+    },
+
+    async getById(req: express.Request, res: express.Response) {
+        const lobbyPlayer = await LobbyPlayerController.getLobbyPlayer(req, res)
+        if (!lobbyPlayer) {
+            return
+        }
+        return res.status(200).send(lobbyPlayer)
+    },
+
+
+
+    async getLobbyPlayer(req: express.Request, res: express.Response) {
+        let lobbyPlayerId: string = req.params.lobbyPlayerId as string
+        const lobbyPlayer = await db.lobbyplayers.findByPk(lobbyPlayerId)
+        if (!lobbyPlayer) {
+            res.status(404).send({error: `LobbyPlayer with this ID not found. ${lobbyPlayerId}`})
+        }
+        return lobbyPlayer
     }
 }
 
