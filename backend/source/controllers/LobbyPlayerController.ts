@@ -91,7 +91,26 @@ const LobbyPlayerController = {
         .send(modifiedLobbyPlayer)
     },
 
+    async deleteById(req: express.Request, res: express.Response) {
+        //must be admin
+        if(!res.locals.userId) {
+            return res.status(403).send({error: "Access Denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error: "Access Denied, missing admin privileges"})
+        }
+        if (!req.params.lobbyPlayerId) {
+            return res.status(400).send({error: "No LobbyPlayerId provided."})
+        }
 
+        const lobbyPlayerToBeDeleted = await LobbyPlayerController.getLobbyPlayer(req, res)
+        if (!lobbyPlayerToBeDeleted) {
+            return; 
+        }
+        await lobbyPlayerToBeDeleted.destroy()
+        return res.status(204).send({OK: "No content"})
+    },
 
     async getLobbyPlayer(req: express.Request, res: express.Response) {
         let lobbyPlayerId: string = req.params.lobbyPlayerId as string

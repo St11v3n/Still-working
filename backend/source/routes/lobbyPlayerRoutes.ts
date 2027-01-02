@@ -13,5 +13,6 @@ router.get("/:lobbyPlayerId", (req, res, next) => {next()}, LobbyPlayerControlle
 //modifybyid
 router.put("/:lobbyPlayerId", (req, res, next) => {next()}, jwtAuth, checkRequestBody, LobbyPlayerController.modifyById)
 //deletebyid
+router.delete("/:lobbyPlayerId", (req, res, next) => {next()}, jwtAuth, LobbyPlayerController.deleteById)
 
 export default router;
