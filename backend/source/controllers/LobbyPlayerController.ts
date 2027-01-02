@@ -28,6 +28,16 @@ const LobbyPlayerController = {
         .location(`${Utillities.getBaseUrl(req)}/lobbyplayers/${createdLobbyPlayer.LobbyPlayerID}`)
         .send({"OK":"OK"})
         .status(201);
+    },
+
+    async getall(req: express.Request, res: express.Response) {
+        const lobbyPlayers = await db.lobbyplayers.findAll();
+        return res.status(200).send(
+            lobbyPlayers.map(
+                ({LobbyPlayerID, UserID, GameLobbyID}) => 
+                    {return{LobbyPlayerID, UserID, GameLobbyID}}
+            )
+        )
     }
 }
 

@@ -7,7 +7,7 @@ const router = express.Router();
 //create
 router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, LobbyPlayerController.create)
 //getall
-
+router.get("/", (req, res, next) => {next()}, LobbyPlayerController.getall)
 //getbyid
 
 //modifybyid
